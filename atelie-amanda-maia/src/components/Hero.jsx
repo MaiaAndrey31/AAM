@@ -1,120 +1,186 @@
-import { motion } from 'framer-motion';
-import { Heart, ArrowRight } from 'lucide-react';
-import AnimatedCounter from './AnimatedCounter.jsx';
-import SparkleButton from './SparkleButton.jsx';
-import bannerImg from '../assets/Banner.png';
+import { useEffect, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+import ScrollSequence from './ScrollSequence.jsx';
+import useMediaQuery from '../hooks/useMediaQuery.js';
+import { heroSequence } from '../config/heroSequence.js';
+import { heroStages, stageIndexAt } from '../config/heroStages.js';
+import { intro } from '../config/introTimeline.js';
 
-export default function Hero() {
-  const scrollToSection = (href) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+/** Entrada do vídeo: aparece primeiro, com leve aproximação. */
+const videoIntro = {
+  initial: { opacity: 0, scale: 1.04 },
+  animate: { opacity: 1, scale: 1 },
+  transition: intro.video,
+};
+
+/** Textos: entram da esquerda, um após o outro, depois do cabeçalho. */
+const contentContainer = {
+  hidden: {},
+  visible: { transition: { delayChildren: intro.content.delay, staggerChildren: intro.content.stagger } },
+};
+const contentItem = {
+  hidden: { opacity: 0, x: -48 },
+  visible: { opacity: 1, x: 0, transition: { duration: intro.content.duration, ease: intro.content.ease } },
+};
+
+const sequenceLabel = 'Topo de bolo em biscuit sendo montado peça por peça: número 4 rosa, boneca de vestido rosa e arco de balões';
+
+/** Mola da montagem: menos rigidez = continua por mais tempo depois que a rolagem para. */
+const SPRING = { stiffness: 45, damping: 18, mass: 1, restDelta: 0.0005 };
+
+/** Altura atual do header fixo, para o hero ocupar exatamente o resto da tela. */
+function useHeaderHeight() {
+  const [height, setHeight] = useState(0);
+  useEffect(() => {
+    const header = document.querySelector('header');
+    if (!header) return undefined;
+    const observer = new ResizeObserver(([entry]) => setHeight(entry.target.offsetHeight));
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+  return height;
+}
+
+function scrollToSection(event, href) {
+  event.preventDefault();
+  document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+}
+
+function StageText({ stage }) {
+  return (
+    <>
+      <p className="font-brand-display italic text-xl lg:text-2xl text-brand-rose">{stage.label}</p>
+      <p className="mt-2 lg:mt-3 font-brand-display font-medium text-[34px] leading-[1.05] lg:text-[64px] lg:leading-[1.02] tracking-[-0.01em] text-brand-cacao">
+        {stage.title}
+      </p>
+      <p className="mt-3 lg:mt-5 max-w-md font-brand-body text-base lg:text-lg leading-relaxed text-brand-cacao-soft">
+        {stage.text}
+      </p>
+    </>
+  );
+}
+
+function HeroActions() {
+  return (
+    <div className="flex flex-wrap items-center gap-x-5 lg:gap-x-8 gap-y-4 font-brand-body">
+      <a
+        href="#orcamento"
+        onClick={(e) => scrollToSection(e, '#orcamento')}
+        className="rounded-full bg-brand-rose px-6 py-3 lg:px-8 lg:py-4 text-[15px] lg:text-base font-medium text-white transition-colors hover:bg-brand-rose-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-rose"
+      >
+        Encomendar minha peça
+      </a>
+      <a
+        href="#portfolio"
+        onClick={(e) => scrollToSection(e, '#portfolio')}
+        className="border-b border-brand-cacao pb-1 text-[15px] lg:text-base font-medium text-brand-cacao transition-colors hover:border-brand-rose hover:text-brand-rose"
+      >
+        Ver trabalhos
+      </a>
+    </div>
+  );
+}
+
+/**
+ * Tela cheia: a peça se monta conforme a rolagem e o texto acompanha cada etapa.
+ * Desktop: texto à esquerda, peça à direita. Celular: texto em cima, peça embaixo.
+ */
+function HeroScroll({ sequence, isMobile }) {
+  const sectionRef = useRef(null);
+  const headerHeight = useHeaderHeight();
+  const [stageIndex, setStageIndex] = useState(0);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
+  // Mola: a montagem segue a rolagem com atraso e desacelera aos poucos ao parar.
+  const progress = useSpring(scrollYProgress, SPRING);
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.04], [1, 0]);
+
+  useMotionValueEvent(progress, 'change', (value) =>
+    setStageIndex(stageIndexAt(value, sequence.stageStarts)),
+  );
+
+  const stage = heroStages[stageIndex];
 
   return (
-    <section className="relative overflow-hidden py-stack-lg md:py-section-gap px-margin-edge bg-surface-container-low">
-      <div className="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-stack-lg items-center">
-        <div className="order-2 md:order-1 space-y-stack-md">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-block bg-primary-fixed text-on-primary-fixed-variant px-4 py-1 rounded-full font-label-caps text-label-caps uppercase tracking-widest"
-          >
-            Biscuit Artesanal
-          </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-display-lg text-display-lg text-primary leading-tight md:text-display-lg text-headline-lg-mobile"
-          >
-            Transformando <span className="italic text-secondary">momentos</span> em lembranças eternas
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="font-body-lg text-body-lg text-on-surface-variant max-w-lg"
-          >
-            Modelando com amor, a lembrança da sua vida. Cada peça conta uma história única através da arte manual meticulosa.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="flex flex-wrap gap-stack-md pt-stack-sm"
-          >
-            <SparkleButton
-              onClick={() => scrollToSection('#orcamento')}
-              variant="primary"
-              size="md"
-              className="flex items-center gap-2"
-            >
-              Quero minha peça personalizada
-              <Heart className="text-[18px]" />
-            </SparkleButton>
-            <SparkleButton
-              onClick={() => scrollToSection('#portfolio')}
-              variant="secondary"
-              size="md"
-            >
-              Ver histórias criadas
-            </SparkleButton>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="flex gap-6 sm:gap-stack-lg pt-8 sm:pt-12 border-t border-outline-variant/30 mt-8 sm:mt-12"
-          >
-            <div>
-              <div className="text-headline-md font-bold text-primary">
-                <AnimatedCounter end={1000} suffix="+" duration={2} />
-              </div>
-              <div className="text-label-caps font-label-caps uppercase text-on-surface-variant">Lembranças</div>
-            </div>
-            <div>
-              <div className="text-headline-md font-bold text-primary">
-                <AnimatedCounter end={12} suffix="+" duration={1.5} />
-              </div>
-              <div className="text-label-caps font-label-caps uppercase text-on-surface-variant">Anos de Arte</div>
-            </div>
-            <div>
-              <div className="text-headline-md font-bold text-primary">
-                <AnimatedCounter end={100} suffix="%" duration={1.5} />
-              </div>
-              <div className="text-label-caps font-label-caps uppercase text-on-surface-variant">Exclusivo</div>
-            </div>
+    <section ref={sectionRef} className="relative bg-brand-porcelain" style={{ height: sequence.scrollLength }}>
+      {/* Título fixo para leitores de tela e buscadores; o visual troca por etapa. */}
+      <h1 className="sr-only">Ateliê Amanda Maia: topos de bolo e velas em biscuit feitos à mão</h1>
+
+      <div
+        className="sticky overflow-hidden"
+        style={{ top: headerHeight, height: `calc(100svh - ${headerHeight}px)` }}
+      >
+        <motion.div className="absolute inset-0" {...videoIntro}>
+          <ScrollSequence
+            sequence={sequence}
+            progress={progress}
+            label={sequenceLabel}
+            className="h-full w-full"
+          />
+        </motion.div>
+
+        <div
+          className={`relative z-10 mx-auto flex h-full max-w-container-max flex-col px-6 lg:px-margin-edge ${
+            isMobile ? 'justify-start pt-8' : 'justify-center'
+          }`}
+        >
+          <motion.div className="max-w-[520px]" variants={contentContainer} initial="hidden" animate="visible">
+            <motion.div className={isMobile ? 'min-h-[190px]' : 'min-h-[300px]'} variants={contentItem}>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={stageIndex}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.4, ease: 'easeOut' }}
+                >
+                  <StageText stage={stage} />
+                </motion.div>
+              </AnimatePresence>
+            </motion.div>
+
+            <motion.div className="mt-6 lg:mt-8" variants={contentItem}>
+              <HeroActions />
+            </motion.div>
+
+            <motion.ol className="mt-12 hidden lg:flex gap-2" aria-hidden="true" variants={contentItem}>
+              {heroStages.map((s, i) => (
+                <li
+                  key={s.label}
+                  className={`h-[2px] w-8 transition-colors duration-500 ${i <= stageIndex ? 'bg-brand-gold' : 'bg-brand-cacao/15'}`}
+                />
+              ))}
+            </motion.ol>
           </motion.div>
         </div>
+
         <motion.div
-          initial={{ opacity: 0, x: 60 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
-          className="order-1 md:order-2 relative"
+          className="absolute bottom-6 lg:bottom-8 left-1/2 z-10 -translate-x-1/2"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: intro.content.delay + 0.6, duration: 0.8 }}
+          aria-hidden="true"
         >
-          <div className="aspect-[1.56] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
-            <img
-              alt="Destaque Hero"
-              className="w-full h-full object-cover"
-              src={bannerImg}
-            />
-          </div>
-          <div className="absolute -bottom-6 -left-6 tonal-glass p-6 rounded-2xl shadow-xl hidden md:block border border-white/50">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center">
-                <span className="material-symbols-outlined text-primary"></span>
-              </div>
-              <div>
-                <div className="font-bold text-on-surface">Arte Manual</div>
-                <div className="text-sm text-on-surface-variant">Modelado à mão</div>
-              </div>
-            </div>
-          </div>
+          <motion.p style={{ opacity: hintOpacity }} className="font-brand-display italic text-lg text-brand-cacao-soft">
+            role para baixo
+          </motion.p>
         </motion.div>
       </div>
     </section>
   );
+}
+
+export default function Hero() {
+  // Desktop = tela larga o suficiente para o texto e a peça lado a lado;
+  // o resto (celular, tablet em pé) usa o vídeo vertical.
+  const isDesktop = useMediaQuery('(min-width: 1024px) and (min-aspect-ratio: 4/3)');
+  const device = isDesktop ? 'desktop' : 'mobile';
+
+  return <HeroScroll key={device} sequence={heroSequence[device]} isMobile={!isDesktop} />;
 }

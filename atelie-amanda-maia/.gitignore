@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Mídia original (mestres PNG e vídeos-fonte): fora do site e do Git — manter backup
+midia-original/

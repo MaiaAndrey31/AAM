@@ -1,33 +1,47 @@
+import { MotionConfig } from 'framer-motion';
 import {
   Navbar,
   Hero,
-  Sobre,
+  Astronauta,
   Portfolio,
+  Herois,
+  Casamento,
+  Futebol,
   ComoFunciona,
-  Depoimentos,
+  Artesa,
   Encomendar,
   Footer,
   WhatsAppButton,
   MouseTrail,
-  SparkleButton,
 } from './components';
+import useSmoothScroll from './hooks/useSmoothScroll.js';
 
 function App() {
+  useSmoothScroll();
+
   return (
-    <div className="min-h-screen bg-surface">
-      <MouseTrail />
-      <Navbar />
-      <main>
-        <Hero />
-        <Sobre />
-        <Portfolio />
-        <ComoFunciona />
-        <Depoimentos />
-        <Encomendar />
-      </main>
-      <Footer />
-      <WhatsAppButton />
-    </div>
+    // reducedMotion="never": as animações rodam mesmo com "reduzir movimento" ativo no sistema
+    <MotionConfig reducedMotion="never">
+      <div className="min-h-screen bg-surface">
+        <MouseTrail />
+        <Navbar />
+        <main>
+          <Hero />
+          <Astronauta />
+          <Portfolio />
+          <Herois />
+          <Casamento />
+          <Futebol />
+          <ComoFunciona />
+          <Artesa />
+          {/* Depoimentos desativado até a Amanda ter depoimentos reais (com autorização). */}
+          {/* <Depoimentos /> */}
+          <Encomendar />
+        </main>
+        <Footer />
+        <WhatsAppButton />
+      </div>
+    </MotionConfig>
   );
 }
 

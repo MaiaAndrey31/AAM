@@ -3,16 +3,9 @@ import { Heart, Instagram, MessageCircle, Mail, MapPin, Phone } from 'lucide-rea
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const scrollToSection = (href) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <footer className="bg-on-surface py-16 px-margin-edge">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-stack-lg max-w-container-max mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-stack-lg max-w-container-max mx-auto">
         {/* Brand */}
         <div className="md:col-span-1 space-y-stack-md">
           <div className="font-headline-md text-headline-md text-primary-fixed">Ateliê Amanda Maia</div>
@@ -24,6 +17,7 @@ export default function Footer() {
               href="https://www.instagram.com/atelie_amandamaia"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Instagram do Ateliê Amanda Maia"
               className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary-fixed hover:bg-primary transition-all"
             >
               <Instagram className="w-5 h-5" />
@@ -32,6 +26,7 @@ export default function Footer() {
               href="https://wa.me/5511975578672"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Conversar no WhatsApp"
               className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary-fixed hover:bg-primary transition-all"
             >
               <MessageCircle className="w-5 h-5" />
@@ -54,30 +49,31 @@ export default function Footer() {
         <div className="space-y-stack-md">
           <h4 className="font-label-caps text-label-caps text-primary-fixed uppercase tracking-widest">Contato</h4>
           <div className="space-y-stack-sm text-sm text-surface-variant/80">
+            <a href="https://wa.me/5511975578672" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-surface transition-all">
+              <Phone className="w-[18px]" aria-hidden="true" /> (11) 97557-8672
+            </a>
+            <a href="mailto:contato@atelieamandamaia.com" className="flex items-center gap-2 hover:text-surface transition-all">
+              <Mail className="w-[18px]" aria-hidden="true" /> contato@atelieamandamaia.com
+            </a>
             <p className="flex items-center gap-2">
-              <Phone className="w-[18px]" /> (11) 97557-8672
-            </p>
-            <p className="flex items-center gap-2">
-              <Mail className="w-[18px]" /> contato@atelieamandamaia.com
-            </p>
-            <p className="flex items-center gap-2">
-              <MapPin className="w-[18px]" /> Adamantina, SP - Brasil
+              <MapPin className="w-[18px]" aria-hidden="true" /> Adamantina, SP - Brasil
             </p>
           </div>
         </div>
 
         {/* Newsletter */}
         <div className="space-y-stack-md">
-          <h4 className="font-label-caps text-label-caps text-primary-fixed uppercase tracking-widest">Newsletter</h4>
+          <h4 className="font-label-caps text-label-caps text-primary-fixed uppercase tracking-widest">Acompanhe</h4>
           <p className="text-sm text-surface-variant/80">Acompanhe nosso trabalho e inspire-se para sua próxima peça especial.</p>
-          <div className="flex">
-            <input
-              className="bg-surface/10 border-none rounded-l-lg px-4 py-2 text-surface w-full outline-none"
-              placeholder="E-mail"
-              type="email"
-            />
-            <button className="bg-primary text-on-primary px-4 py-2 rounded-r-lg hover:bg-primary-container transition-all">OK</button>
-          </div>
+          <a
+            href="https://www.instagram.com/atelie_amandamaia"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-full text-sm hover:bg-primary-container transition-all"
+          >
+            <Instagram className="w-4 h-4" aria-hidden="true" />
+            Seguir no Instagram
+          </a>
         </div>
       </div>
 

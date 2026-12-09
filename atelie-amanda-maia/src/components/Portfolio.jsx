@@ -3,19 +3,19 @@ import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { Instagram, ChevronLeft, ChevronRight } from 'lucide-react';
 
 // Casamento images
-import casamento001 from '../assets/casamento001.jpeg';
-import casamento002 from '../assets/casamento002.jpg';
-import casamento003 from '../assets/casamento003.jpeg';
-import casamento004 from '../assets/casamento004.jpeg';
-import casamento005 from '../assets/casamento005.jpg';
+import casamento001 from '../assets/portfolio/casamento-01.webp';
+import casamento002 from '../assets/portfolio/casamento-02.webp';
+import casamento003 from '../assets/portfolio/casamento-03.webp';
+import casamento004 from '../assets/portfolio/casamento-04.webp';
+import casamento005 from '../assets/portfolio/casamento-05.webp';
 
 // Infantil images
-import topoInf001 from '../assets/TopoInf001.jpg';
-import topoInf002 from '../assets/TopoInf002.jpg';
-import topoInf003 from '../assets/TopoInf003.jpg';
+import topoInf001 from '../assets/portfolio/infantil-01.webp';
+import topoInf002 from '../assets/portfolio/infantil-02.webp';
+import topoInf003 from '../assets/portfolio/infantil-03.webp';
 
 // Lembrancinhas
-import lembca001 from '../assets/lembca001.jpg';
+import lembca001 from '../assets/portfolio/lembrancinha-01.webp';
 
 const categories = [
   { id: 'todos', label: 'Todos' },
@@ -86,7 +86,9 @@ function CardCarousel({ images, alt }) {
         <motion.img
           key={current}
           src={images[current]}
-          alt={`${alt} ${current + 1}`}
+          alt={`${alt} - foto ${current + 1} de ${total}`}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover absolute inset-0"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -100,15 +102,15 @@ function CardCarousel({ images, alt }) {
         <>
           <button
             onClick={prev}
-            className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-on-surface opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white shadow-md z-10"
-            aria-label="Anterior"
+            className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-on-surface opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300 hover:bg-white shadow-md z-10"
+            aria-label="Foto anterior"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={next}
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-on-surface opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white shadow-md z-10"
-            aria-label="Próximo"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-on-surface opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300 hover:bg-white shadow-md z-10"
+            aria-label="Próxima foto"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -127,7 +129,8 @@ function CardCarousel({ images, alt }) {
                     ? 'bg-white w-5 shadow-sm'
                     : 'bg-white/50 hover:bg-white/80'
                 }`}
-                aria-label={`Imagem ${i + 1}`}
+                aria-label={`Ver foto ${i + 1}`}
+                aria-current={i === current ? "true" : undefined}
               />
             ))}
           </div>
@@ -146,8 +149,9 @@ export default function Portfolio() {
     ? portfolioItems
     : portfolioItems.filter(item => item.category === activeCategory);
 
+  // Sobe por cima da cena fixa do astronauta (ver COVER_LENGTH em Astronauta.jsx).
   return (
-    <section className="py-section-gap px-margin-edge bg-surface-container-low" id="portfolio" ref={ref}>
+    <section className="relative z-10 -mt-[100svh] py-section-gap px-margin-edge bg-surface-container-low" id="portfolio" ref={ref}>
       <div className="max-w-container-max mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -168,6 +172,7 @@ export default function Portfolio() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
+                aria-pressed={activeCategory === cat.id}
                 className={`${activeCategory === cat.id
                   ? 'bg-secondary text-on-primary px-6 py-2 rounded-full font-label-caps text-label-caps shadow-sm'
                   : 'bg-tertiary-fixed text-on-tertiary-fixed-variant px-6 py-2 rounded-full font-label-caps text-label-caps hover:bg-secondary-fixed transition-all'

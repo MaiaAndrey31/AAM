@@ -72,15 +72,15 @@ export default function ComoFunciona() {
           className="mt-20 flex flex-wrap justify-center gap-12 bg-surface-container-high/50 p-8 rounded-3xl"
         >
           <div className="flex items-center gap-3">
-            <CheckCircle className="text-secondary" fill="currentColor" />
+            <CheckCircle className="text-secondary" aria-hidden="true" />
             <span className="font-label-caps text-label-caps">Orçamento Gratuito</span>
           </div>
           <div className="flex items-center gap-3">
-            <CheckCircle className="text-secondary" fill="currentColor" />
+            <CheckCircle className="text-secondary" aria-hidden="true" />
             <span className="font-label-caps text-label-caps">Pagamento Facilitado</span>
           </div>
           <div className="flex items-center gap-3">
-            <CheckCircle className="text-secondary" fill="currentColor" />
+            <CheckCircle className="text-secondary" aria-hidden="true" />
             <span className="font-label-caps text-label-caps">Envio para Todo o Brasil</span>
           </div>
         </motion.div>

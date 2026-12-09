@@ -15,6 +15,18 @@ export default {
     },
     extend: {
       colors: {
+        /* Paleta premium (redesign) — usar brand-* nos componentes novos */
+        brand: {
+          porcelain: '#FBF7F4',
+          blush: '#F4E9E6',
+          cacao: '#2E2226',
+          'cacao-soft': '#5C4D50',
+          rose: '#B0485F',
+          'rose-hover': '#9A3C51',
+          gold: '#B8955A',
+          lilac: '#D9C8E3',
+        },
+
         /* Core palette used by @apply directives in index.css */
         'text': '#4A3F3F',
         'text-light': '#6B5E5E',
@@ -25,6 +37,8 @@ export default {
         'detail': '#8B6B42',
         'dark': '#2D2424',
         'cream': '#FDF9F5',
+        'gold-dark': '#9A7B3D',
+        'champagne': '#F7E7CE',
 
         /* Material Design 3 palette */
         'tertiary': '#655a4c',
@@ -93,6 +107,9 @@ export default {
         'gutter': '24px',
       },
       fontFamily: {
+        /* Tipografia premium (redesign) */
+        'brand-display': ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        'brand-body': ['Jost', 'system-ui', 'sans-serif'],
         'body-md': ['Inter', 'sans-serif'],
         'testimonial-quote': ['Playfair Display', 'serif'],
         'headline-lg-mobile': ['Playfair Display', 'serif'],

@@ -1,18 +1,49 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence, useMotionValueEvent, useScroll } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import SparkleButton from './SparkleButton.jsx';
+import { intro } from '../config/introTimeline.js';
+
+/** Barra aparece primeiro; depois cada item entra da esquerda, um após o outro. */
+const headerBar = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { delay: intro.header.delay, duration: intro.header.barDuration },
+  },
+};
+/** `custom` = posição do item da esquerda para a direita (0 = logo). */
+const headerItem = {
+  hidden: { opacity: 0, x: -32 },
+  visible: (order = 0) => ({
+    opacity: 1,
+    x: 0,
+    transition: {
+      delay: intro.header.delay + intro.header.barDuration + order * intro.header.stagger,
+      duration: intro.header.itemDuration,
+      ease: intro.header.ease,
+    },
+  }),
+};
 
 const navItems = [
   { label: 'Home', href: '#' },
-  { label: 'Sobre', href: '#sobre' },
   { label: 'Portfólio', href: '#portfolio' },
   { label: 'Processo', href: '#processo' },
-  { label: 'Depoimentos', href: '#depoimentos' },
+  { label: 'Sobre', href: '#amanda' },
+  // Depoimentos: desativado até a Amanda ter depoimentos reais (ver App.jsx)
+  // { label: 'Depoimentos', href: '#depoimentos' },
 ];
+
+/** A partir de quantos px de rolagem o cabeçalho ganha fundo próprio. */
+const SCROLLED_AFTER = 24;
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, 'change', (y) => setIsScrolled(y > SCROLLED_AFTER));
 
   const scrollToSection = (href) => {
     if (href === '#') {
@@ -28,12 +59,25 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="bg-surface/80 backdrop-blur-md w-full top-0 sticky z-50 shadow-sm border-b border-outline-variant/30">
+      <motion.header
+        variants={headerBar}
+        initial="hidden"
+        animate="visible"
+        className={`w-full top-0 sticky z-50 border-b transition-[background-color,border-color,box-shadow] duration-500 ${
+          isScrolled
+            ? 'bg-white/75 backdrop-blur-md border-brand-cacao/10 shadow-[0_4px_24px_rgba(46,34,38,0.06)]'
+            : 'bg-brand-porcelain border-transparent'
+        }`}
+      >
         <div className="flex justify-between items-center w-full px-margin-edge py-4 max-w-container-max mx-auto">
-          <div className="font-headline-lg text-xl sm:text-2xl md:text-headline-lg font-bold text-primary whitespace-nowrap">Ateliê Amanda Maia</div>
-          <nav className="hidden md:flex items-center gap-stack-lg">
+          <motion.div variants={headerItem} custom={0} className="font-brand-display text-[22px] md:text-[26px] font-medium leading-none tracking-[0.01em] text-brand-cacao whitespace-nowrap">
+            <span className="italic">Ateliê</span> Amanda Maia
+          </motion.div>
+          <nav className="hidden md:flex items-center gap-stack-lg" aria-label="Navegação principal">
             {navItems.map((item, index) => (
-              <a
+              <motion.a
+                variants={headerItem}
+                custom={index + 1}
                 key={item.href}
                 href={item.href}
                 onClick={(e) => { e.preventDefault(); scrollToSection(item.href); }}
@@ -43,25 +87,31 @@ export default function Navbar() {
                   } font-label-caps text-label-caps`}
               >
                 {item.label}
-              </a>
+              </motion.a>
             ))}
           </nav>
-          <SparkleButton
-            onClick={() => scrollToSection('#orcamento')}
-            variant="primary"
-            size="sm"
-            className="hidden md:block"
-          >
-            Orçamento
-          </SparkleButton>
-          <button
+          <motion.div variants={headerItem} custom={navItems.length + 1} className="hidden md:block">
+            <SparkleButton
+              onClick={() => scrollToSection('#orcamento')}
+              variant="primary"
+              size="sm"
+            >
+              Orçamento
+            </SparkleButton>
+          </motion.div>
+          <motion.button
+            variants={headerItem}
+            custom={1}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="md:hidden p-2 text-on-surface"
+            aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="menu-mobile"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          </motion.button>
         </div>
-      </header>
+      </motion.header>
 
       {/* Mobile Menu */}
       <AnimatePresence>
@@ -71,6 +121,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
+            id="menu-mobile"
             className="fixed inset-0 z-40 md:hidden"
           >
             <div

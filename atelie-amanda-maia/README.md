@@ -1,126 +1,64 @@
 # Ateliê Amanda Maia
 
-[![Deploy na Vercel](https://img.shields.io/badge/Deploy-Vercel-black)](https://aam-gotk-git-main-maiaandrey31s-projects.vercel.app)
+Site do Ateliê Amanda Maia, de biscuit artesanal personalizado (topos de bolo, noivinhos, lembrancinhas), em Adamantina/SP.
 
-Site profissional em React para ateliê de biscuit artesanal personalizado.
+**Produção:** https://atelieamandamaia.com (deploy automático na Vercel a cada push na `main`)
 
-## 🎯 Sobre o Projeto
+## Tecnologias
 
-Site elegante e responsivo para o Ateliê Amanda Maia, especializado em:
-- Topo de bolo personalizado
-- Noivinhos
-- Lembrancinhas
-- Personagens especiais
-- Decorações para eventos
+- React 19 + Vite 5
+- Tailwind CSS 3
+- Framer Motion (animações)
+- Lucide React (ícones)
 
-**Posicionamento:** "Modelando com amor, uma lembrança da sua vida"
-
-## 🚀 Tecnologias
-
-- **React 18** - Biblioteca principal
-- **Vite** - Build tool rápido
-- **Tailwind CSS** - Estilização utilitária
-- **Framer Motion** - Animações suaves
-- **Lucide React** - Ícones modernos
-
-## 📦 Instalação
+## Como rodar
 
 ```bash
-# Instalar dependências
 npm install
-
-# Iniciar servidor de desenvolvimento
-npm run dev
-
-# Build para produção
-npm run build
+npm run dev       # servidor de desenvolvimento
+npm run lint      # checagem de código
+npm run build     # build de produção (pasta dist/)
+npm run preview   # visualizar o build localmente
 ```
 
-## 🏗️ Estrutura do Projeto
+> Na Vercel, o **Root Directory** do projeto é `atelie-amanda-maia/`, porque o site fica nessa subpasta do repositório.
+
+## Estrutura
 
 ```
 src/
 ├── components/
-│   ├── Navbar.jsx          # Navegação fixa com scroll suave
-│   ├── Hero.jsx            # Seção inicial com CTA
+│   ├── Navbar.jsx          # Navegação fixa + menu mobile
+│   ├── Hero.jsx            # Seção inicial com CTA e contadores
 │   ├── Sobre.jsx           # História da Amanda
-│   ├── Portfolio.jsx       # Galeria de trabalhos
-│   ├── ComoFunciona.jsx    # Processo de encomenda
+│   ├── Portfolio.jsx       # Galeria com filtro e carrossel por card
+│   ├── ComoFunciona.jsx    # Etapas da encomenda
 │   ├── Depoimentos.jsx     # Avaliações de clientes
-│   ├── Encomendar.jsx      # Formulário de contato
-│   ├── Contato.jsx         # Informações de contato
+│   ├── Encomendar.jsx      # Formulário que envia o pedido pelo WhatsApp
 │   ├── Footer.jsx          # Rodapé
-│   ├── WhatsAppButton.jsx  # Botão flutuante WhatsApp
-│   └── index.js            # Exportações
+│   ├── WhatsAppButton.jsx  # Botão flutuante do WhatsApp
+│   ├── SparkleButton.jsx   # Botão com efeito de brilho
+│   ├── MouseTrail.jsx      # Rastro de glitter do mouse (só desktop)
+│   └── AnimatedCounter.jsx # Contador animado do Hero
+├── assets/                 # Imagens (WebP)
 ├── index.css               # Estilos globais + Tailwind
-├── App.jsx                 # Componente principal
-└── main.jsx                # Entry point
+├── App.jsx
+└── main.jsx
+public/
+├── favicon.svg
+└── og-image.jpg            # Imagem de prévia ao compartilhar o link (1200x630)
 ```
 
-## ✨ Funcionalidades
+## Onde editar
 
-- ✅ Design responsivo (mobile-first)
-- ✅ Animações suaves com Framer Motion
-- ✅ Navegação suave entre seções
-- ✅ Filtro de categorias no portfólio
-- ✅ Formulário de encomenda integrado ao WhatsApp
-- ✅ Botão flutuante WhatsApp com mensagem automática
-- ✅ SEO otimizado (meta tags, Open Graph)
-- ✅ Paleta de cores personalizada (tons bege, rosé, dourado)
-- ✅ Tipografia elegante (Playfair Display + Inter)
+| O quê | Onde |
+|---|---|
+| Número do WhatsApp | `WhatsAppButton.jsx`, `Encomendar.jsx`, `Footer.jsx` e `index.html` (Schema) |
+| Fotos do portfólio | `src/assets/` + lista `portfolioItems` em `Portfolio.jsx` |
+| Depoimentos | lista `testimonials` em `Depoimentos.jsx` |
+| Cores e fontes | `tailwind.config.js` |
+| SEO (título, descrição, Open Graph) | `index.html` |
 
-## 🎨 Identidade Visual
+## Imagens
 
-**Cores:**
-- Bege: `#F5F0E8`
-- Rosé: `#F8E8E0`
-- Dourado: `#C9A962`
-- Marrom: `#8B7355`
-- Creme: `#FAF7F2`
-
-**Fontes:**
-- Títulos: Playfair Display
-- Corpo: Inter
-
-## 📝 Configurações Importantes
-
-### WhatsApp
-Editar o número no arquivo `src/components/WhatsAppButton.jsx`:
-```javascript
-const WHATSAPP_NUMBER = '5514999999999'; // Seu número
-```
-
-### Imagens
-Substituir placeholders nas seções por imagens reais do trabalho:
-- Hero: Adicionar imagem de destaque
-- Sobre: Foto da Amanda
-- Portfólio: Fotos dos trabalhos
-
-## 🔧 Personalização
-
-1. **Cores**: Editar `tailwind.config.js`
-2. **Conteúdo**: Editar textos em cada componente
-3. **Imagens**: Substituir placeholders
-4. **Contato**: Atualizar links de WhatsApp/Instagram
-
-## 📱 Responsividade
-
-- Mobile: < 768px
-- Tablet: 768px - 1024px
-- Desktop: > 1024px
-
-## 🚀 Deploy
-
-Recomendado: Vercel, Netlify ou similar
-
-```bash
-npm run build
-```
-
-## 📄 Licença
-
-Projeto desenvolvido exclusivamente para Ateliê Amanda Maia.
-
----
-
-**Desenvolvido com 💛 em Adamantina, SP**
+Use WebP, com no máximo ~1400px no maior lado para banners e ~1000px para fotos do portfólio. Fotos direto do celular (3–5 MB) deixam o site lento.
