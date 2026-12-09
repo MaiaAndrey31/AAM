@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import {
+  Loader,
   Navbar,
   Hero,
   Astronauta,
@@ -18,15 +20,18 @@ import useSmoothScroll from './hooks/useSmoothScroll.js';
 
 function App() {
   useSmoothScroll();
+  const [loading, setLoading] = useState(true);
+  // A abertura roda em todo carregamento; o site entra enquanto a logo ainda está viajando até o menu.
+  const [entered, setEntered] = useState(false);
 
   return (
     // reducedMotion="never": as animações rodam mesmo com "reduzir movimento" ativo no sistema
     <MotionConfig reducedMotion="never">
       <div className="min-h-screen bg-surface">
         <MouseTrail />
-        <Navbar />
+        <Navbar entered={entered} showLogo={!loading} />
         <main>
-          <Hero />
+          <Hero entered={entered} />
           <Astronauta />
           <Portfolio />
           <Herois />
@@ -40,6 +45,12 @@ function App() {
         </main>
         <Footer />
         <WhatsAppButton />
+        {loading && (
+          <Loader
+            onReveal={() => setEntered(true)}
+            onDone={() => setLoading(false)}
+          />
+        )}
       </div>
     </MotionConfig>
   );

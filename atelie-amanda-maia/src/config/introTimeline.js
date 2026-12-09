@@ -1,11 +1,11 @@
 /**
- * Ordem de entrada da página (em segundos, a partir do carregamento):
+ * Ordem de entrada da página (em segundos, a partir do fim da abertura — ver Loader.jsx):
  * 1. vídeo do hero  →  2. cabeçalho, item por item, da esquerda para a direita
  * →  3. textos do hero.
  */
 const EASE_OUT = [0.22, 1, 0.36, 1];
 
-const HEADER_DELAY = 1.4;
+const HEADER_DELAY = 0.5;
 /** Logo + 5 links + botão. */
 const HEADER_ITEMS = 7;
 

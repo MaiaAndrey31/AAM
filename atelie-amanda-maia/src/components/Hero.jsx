@@ -15,9 +15,8 @@ import { intro } from '../config/introTimeline.js';
 
 /** Entrada do vídeo: aparece primeiro, com leve aproximação. */
 const videoIntro = {
-  initial: { opacity: 0, scale: 1.04 },
-  animate: { opacity: 1, scale: 1 },
-  transition: intro.video,
+  hidden: { opacity: 0, scale: 1.04 },
+  visible: { opacity: 1, scale: 1, transition: intro.video },
 };
 
 /** Textos: entram da esquerda, um após o outro, depois do cabeçalho. */
@@ -92,7 +91,8 @@ function HeroActions() {
  * Tela cheia: a peça se monta conforme a rolagem e o texto acompanha cada etapa.
  * Desktop: texto à esquerda, peça à direita. Celular: texto em cima, peça embaixo.
  */
-function HeroScroll({ sequence, isMobile }) {
+function HeroScroll({ sequence, isMobile, entered }) {
+  const entrance = entered ? 'visible' : 'hidden';
   const sectionRef = useRef(null);
   const headerHeight = useHeaderHeight();
   const [stageIndex, setStageIndex] = useState(0);
@@ -116,10 +116,11 @@ function HeroScroll({ sequence, isMobile }) {
         className="sticky overflow-hidden"
         style={{ top: headerHeight, height: `calc(100svh - ${headerHeight}px)` }}
       >
-        <motion.div className="absolute inset-0" {...videoIntro}>
+        <motion.div className="absolute inset-0" variants={videoIntro} initial="hidden" animate={entrance}>
           <ScrollSequence
             sequence={sequence}
             progress={progress}
+            enabled={entered}
             label={sequenceLabel}
             className="h-full w-full"
           />
@@ -130,7 +131,7 @@ function HeroScroll({ sequence, isMobile }) {
             isMobile ? 'justify-start pt-6 [@media(max-height:760px)]:pt-4' : 'justify-center'
           }`}
         >
-          <motion.div className="max-w-[520px]" variants={contentContainer} initial="hidden" animate="visible">
+          <motion.div className="max-w-[520px]" variants={contentContainer} initial="hidden" animate={entrance}>
             <motion.div className={isMobile ? 'min-h-[190px] [@media(max-height:760px)]:min-h-[165px]' : 'min-h-[300px]'} variants={contentItem}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -163,7 +164,7 @@ function HeroScroll({ sequence, isMobile }) {
         <motion.div
           className="absolute bottom-6 lg:bottom-8 left-1/2 z-10 -translate-x-1/2"
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          animate={{ opacity: entered ? 1 : 0 }}
           transition={{ delay: intro.content.delay + 0.6, duration: 0.8 }}
           aria-hidden="true"
         >
@@ -176,11 +177,11 @@ function HeroScroll({ sequence, isMobile }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({ entered = true }) {
   // Desktop = tela larga o suficiente para o texto e a peça lado a lado;
   // o resto (celular, tablet em pé) usa o vídeo vertical.
   const isDesktop = useMediaQuery('(min-width: 1024px) and (min-aspect-ratio: 4/3)');
   const device = isDesktop ? 'desktop' : 'mobile';
 
-  return <HeroScroll key={device} sequence={heroSequence[device]} isMobile={!isDesktop} />;
+  return <HeroScroll key={device} sequence={heroSequence[device]} isMobile={!isDesktop} entered={entered} />;
 }

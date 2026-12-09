@@ -1,4 +1,5 @@
 import { Heart, Instagram, MessageCircle, Mail, MapPin, Phone } from 'lucide-react';
+import logoRodape from '../assets/logo/logo-rodape.webp';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,7 +9,15 @@ export default function Footer() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-stack-lg max-w-container-max mx-auto">
         {/* Brand */}
         <div className="md:col-span-1 space-y-stack-md">
-          <div className="font-headline-md text-headline-md text-primary-fixed">Ateliê Amanda Maia</div>
+          <img
+            src={logoRodape}
+            alt="Ateliê Amanda Maia"
+            width="560"
+            height="584"
+            loading="lazy"
+            decoding="async"
+            className="w-44 h-auto"
+          />
           <p className="text-surface-variant/80 text-sm leading-relaxed">
             Transformando momentos em lembranças eternas. Especialista em biscuit personalizado para momentos únicos. "Modelando com amor, uma lembrança da sua vida"
           </p>

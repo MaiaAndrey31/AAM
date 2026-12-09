@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useMotionValueEvent, useScroll } from 'framer-
 import { Menu, X } from 'lucide-react';
 import SparkleButton from './SparkleButton.jsx';
 import { intro } from '../config/introTimeline.js';
+import emblema from '../assets/logo/emblema-menu.webp';
 
 /** Barra aparece primeiro; depois cada item entra da esquerda, um após o outro. */
 const headerBar = {
@@ -38,7 +39,11 @@ const navItems = [
 /** A partir de quantos px de rolagem o cabeçalho ganha fundo próprio. */
 const SCROLLED_AFTER = 24;
 
-export default function Navbar() {
+/**
+ * entered: o site pode entrar (abertura terminou ou não vai aparecer).
+ * showLogo: falso enquanto a logo da abertura ainda está viajando até aqui.
+ */
+export default function Navbar({ entered = true, showLogo = true }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { scrollY } = useScroll();
@@ -62,7 +67,7 @@ export default function Navbar() {
       <motion.header
         variants={headerBar}
         initial="hidden"
-        animate="visible"
+        animate={entered ? 'visible' : 'hidden'}
         className={`w-full top-0 sticky z-50 border-b transition-[background-color,border-color,box-shadow] duration-500 ${
           isScrolled
             ? 'bg-white/75 backdrop-blur-md border-brand-cacao/10 shadow-[0_4px_24px_rgba(46,34,38,0.06)]'
@@ -70,9 +75,20 @@ export default function Navbar() {
         }`}
       >
         <div className="flex justify-between items-center w-full px-margin-edge py-4 max-w-container-max mx-auto">
-          <motion.div variants={headerItem} custom={0} className="font-brand-display text-[22px] md:text-[26px] font-medium leading-none tracking-[0.01em] text-brand-cacao whitespace-nowrap">
-            <span className="italic">Ateliê</span> Amanda Maia
-          </motion.div>
+          <div className="flex items-center gap-2 md:gap-3">
+            {/* Destino da logo da abertura: fica fora das animações do cabeçalho. */}
+            <img
+              data-nav-logo
+              src={emblema}
+              alt=""
+              width="217"
+              height="176"
+              className={`-my-2 h-11 w-auto max-w-none md:h-14 ${showLogo ? '' : 'invisible'}`}
+            />
+            <motion.div variants={headerItem} custom={0} className="font-brand-display text-[20px] min-[400px]:text-[22px] md:text-[26px] font-medium leading-none tracking-[0.01em] text-brand-cacao whitespace-nowrap">
+              <span className="italic">Ateliê</span> Amanda Maia
+            </motion.div>
+          </div>
           <nav className="hidden md:flex items-center gap-stack-lg" aria-label="Navegação principal">
             {navItems.map((item, index) => (
               <motion.a

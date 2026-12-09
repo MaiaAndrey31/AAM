@@ -45,7 +45,7 @@ src/
 ├── App.jsx
 └── main.jsx
 public/
-├── favicon.svg
+├── favicon.png
 └── og-image.jpg            # Imagem de prévia ao compartilhar o link (1200x630)
 ```
 

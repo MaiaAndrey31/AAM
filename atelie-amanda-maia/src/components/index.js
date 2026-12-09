@@ -1,3 +1,4 @@
+export { default as Loader } from './Loader.jsx';
 export { default as Navbar } from './Navbar.jsx';
 export { default as Hero } from './Hero.jsx';
 export { default as Astronauta } from './Astronauta.jsx';
