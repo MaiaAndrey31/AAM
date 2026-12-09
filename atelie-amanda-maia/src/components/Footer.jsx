@@ -1,4 +1,4 @@
-import { Heart, Instagram, MessageCircle, Mail, MapPin, Phone } from 'lucide-react';
+import { Instagram, MessageCircle, Mail, MapPin, Phone } from 'lucide-react';
 import logoRodape from '../assets/logo/logo-rodape.webp';
 
 export default function Footer() {
@@ -87,7 +87,23 @@ export default function Footer() {
       </div>
 
       <div className="max-w-container-max mx-auto pt-16 mt-16 border-t border-surface-variant/10 text-center text-[12px] text-surface-variant/50">
-        © {currentYear} Ateliê Amanda Maia. Todos os direitos reservados. Feito com <Heart className="w-3 h-3 inline fill-current" /> pela Freelings | Brasil
+        <p>© {currentYear} Ateliê Amanda Maia. Todos os direitos reservados.</p>
+        <div className="mt-6 inline-block border-l-2 border-[#FF6B1A]/60 pl-4 text-left text-sm leading-relaxed text-surface-variant/60">
+          <p>
+            Desenvolvido por{' '}
+            <a
+              href="https://freelings.com.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-surface-variant/90 hover:text-[#FF6B1A] transition-colors"
+            >
+              Freelings Company
+            </a>
+          </p>
+          <p>
+            Provérbios <span className="font-bold text-[#FF6B1A]">16:3</span>
+          </p>
+        </div>
       </div>
     </footer>
   );
