@@ -37,7 +37,8 @@ export const heroSequence = {
     frameCount: 189,
     width: 720,
     height: 1280,
-    focus: { x: 0.5, y: 0.8 },
+    /** Peça sempre encostada embaixo: em telas baixas o corte sai do fundo liso de cima. */
+    focus: { x: 0.5, y: 1 },
     scrollLength: '400vh',
     stageStarts: [0, 0.03, 0.1, 0.27, 0.47, 0.93],
     getFrameSrc: frameSrc('mobile'),

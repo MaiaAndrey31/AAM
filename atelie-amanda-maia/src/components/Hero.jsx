@@ -57,10 +57,10 @@ function StageText({ stage }) {
   return (
     <>
       <p className="font-brand-display italic text-xl lg:text-2xl text-brand-rose">{stage.label}</p>
-      <p className="mt-2 lg:mt-3 font-brand-display font-medium text-[34px] leading-[1.05] lg:text-[64px] lg:leading-[1.02] tracking-[-0.01em] text-brand-cacao">
+      <p className="mt-2 lg:mt-3 font-brand-display font-medium text-[34px] [@media(max-height:760px)]:text-[30px] leading-[1.05] lg:text-[64px] lg:leading-[1.02] tracking-[-0.01em] text-brand-cacao">
         {stage.title}
       </p>
-      <p className="mt-3 lg:mt-5 max-w-md font-brand-body text-base lg:text-lg leading-relaxed text-brand-cacao-soft">
+      <p className="mt-3 [@media(max-height:760px)]:mt-2 lg:mt-5 max-w-md font-brand-body text-base [@media(max-height:760px)]:text-[15px] lg:text-lg leading-relaxed text-brand-cacao-soft">
         {stage.text}
       </p>
     </>
@@ -69,18 +69,18 @@ function StageText({ stage }) {
 
 function HeroActions() {
   return (
-    <div className="flex flex-wrap items-center gap-x-5 lg:gap-x-8 gap-y-4 font-brand-body">
+    <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 lg:gap-x-8 gap-y-4 font-brand-body">
       <a
         href="#orcamento"
         onClick={(e) => scrollToSection(e, '#orcamento')}
-        className="rounded-full bg-brand-rose px-6 py-3 lg:px-8 lg:py-4 text-[15px] lg:text-base font-medium text-white transition-colors hover:bg-brand-rose-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-rose"
+        className="whitespace-nowrap rounded-full bg-brand-rose px-5 py-3 sm:px-6 lg:px-8 lg:py-4 text-[14px] sm:text-[15px] lg:text-base font-medium text-white transition-colors hover:bg-brand-rose-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-rose"
       >
         Encomendar minha peça
       </a>
       <a
         href="#portfolio"
         onClick={(e) => scrollToSection(e, '#portfolio')}
-        className="border-b border-brand-cacao pb-1 text-[15px] lg:text-base font-medium text-brand-cacao transition-colors hover:border-brand-rose hover:text-brand-rose"
+        className="whitespace-nowrap border-b border-brand-cacao pb-1 text-[14px] sm:text-[15px] lg:text-base font-medium text-brand-cacao transition-colors hover:border-brand-rose hover:text-brand-rose"
       >
         Ver trabalhos
       </a>
@@ -127,11 +127,11 @@ function HeroScroll({ sequence, isMobile }) {
 
         <div
           className={`relative z-10 mx-auto flex h-full max-w-container-max flex-col px-6 lg:px-margin-edge ${
-            isMobile ? 'justify-start pt-8' : 'justify-center'
+            isMobile ? 'justify-start pt-6 [@media(max-height:760px)]:pt-4' : 'justify-center'
           }`}
         >
           <motion.div className="max-w-[520px]" variants={contentContainer} initial="hidden" animate="visible">
-            <motion.div className={isMobile ? 'min-h-[190px]' : 'min-h-[300px]'} variants={contentItem}>
+            <motion.div className={isMobile ? 'min-h-[190px] [@media(max-height:760px)]:min-h-[165px]' : 'min-h-[300px]'} variants={contentItem}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={stageIndex}
@@ -145,7 +145,7 @@ function HeroScroll({ sequence, isMobile }) {
               </AnimatePresence>
             </motion.div>
 
-            <motion.div className="mt-6 lg:mt-8" variants={contentItem}>
+            <motion.div className="mt-4 lg:mt-8" variants={contentItem}>
               <HeroActions />
             </motion.div>
 

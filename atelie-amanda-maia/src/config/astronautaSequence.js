@@ -35,9 +35,12 @@ export const astronautaSequence = {
     frameCount: 92,
     width: 640,
     height: 800,
-    fit: 'height',
-    anchor: { frameX: 0.5, screenX: 0.5 },
-    focus: { x: 0.5, y: 0.5 },
+    /**
+     * Cobre a área toda (sem cópias espelhadas nas laterais). Em celulares de
+     * tela mais baixa a área fica mais larga que 4:5 e o corte sai do céu e do
+     * chão; em telas altas sai das laterais, centrado na vela + astronauta.
+     */
+    focus: { x: 0.5, y: 0.55 },
     scrollLength: '400vh',
     stageStarts: STAGE_STARTS,
     getFrameSrc: frameSrc('mobile'),

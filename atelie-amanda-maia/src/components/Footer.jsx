@@ -78,7 +78,7 @@ export default function Footer() {
       </div>
 
       <div className="max-w-container-max mx-auto pt-16 mt-16 border-t border-surface-variant/10 text-center text-[12px] text-surface-variant/50">
-        © {currentYear} Ateliê Amanda Maia. Todos os direitos reservados. Feito com <Heart className="w-3 h-3 inline fill-current" /> por Andrey Maia | Brasil
+        © {currentYear} Ateliê Amanda Maia. Todos os direitos reservados. Feito com <Heart className="w-3 h-3 inline fill-current" /> pela Freelings | Brasil
       </div>
     </footer>
   );
